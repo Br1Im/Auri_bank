@@ -1,0 +1,13 @@
+// Prisma schema for Auri Banking Platform
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Models will be added incrementally as we implement features
+// This is the initial schema file

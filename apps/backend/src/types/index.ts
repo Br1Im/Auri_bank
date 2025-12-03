@@ -1,0 +1,40 @@
+// Common types for the backend
+
+export interface ApiResponse<T = any> {
+  success: boolean;
+  data?: T;
+  error?: {
+    code: string;
+    message: string;
+    details?: Record<string, any>;
+  };
+}
+
+export enum ErrorCode {
+  // Authentication
+  INVALID_CREDENTIALS = 'INVALID_CREDENTIALS',
+  TOKEN_EXPIRED = 'TOKEN_EXPIRED',
+  TWO_FA_REQUIRED = 'TWO_FA_REQUIRED',
+  UNAUTHORIZED = 'UNAUTHORIZED',
+  
+  // Account
+  INSUFFICIENT_BALANCE = 'INSUFFICIENT_BALANCE',
+  ACCOUNT_FROZEN = 'ACCOUNT_FROZEN',
+  INVALID_CURRENCY = 'INVALID_CURRENCY',
+  ACCOUNT_NOT_FOUND = 'ACCOUNT_NOT_FOUND',
+  
+  // Loan
+  INSUFFICIENT_COLLATERAL = 'INSUFFICIENT_COLLATERAL',
+  LOAN_LIMIT_EXCEEDED = 'LOAN_LIMIT_EXCEEDED',
+  COLLATERAL_LIQUIDATED = 'COLLATERAL_LIQUIDATED',
+  
+  // Exchange
+  RATE_EXPIRED = 'RATE_EXPIRED',
+  EXCHANGE_LIMIT_EXCEEDED = 'EXCHANGE_LIMIT_EXCEEDED',
+  
+  // General
+  VALIDATION_ERROR = 'VALIDATION_ERROR',
+  NOT_FOUND = 'NOT_FOUND',
+  INTERNAL_ERROR = 'INTERNAL_ERROR',
+  BAD_REQUEST = 'BAD_REQUEST',
+}
